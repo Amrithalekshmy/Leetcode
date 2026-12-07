@@ -1,6 +1,6 @@
 class Solution:
-    def singleNumber(self, nums: List[int]) -> int:
-        for i in nums:
-            if nums.count(i)<2:
-                return i
-            
+    def singleNumber(self, nums: list[int]) -> int:
+        tot=0
+        for i in range (len(nums)):
+            tot^=nums[i]
+        return tot
