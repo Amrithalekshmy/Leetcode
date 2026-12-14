@@ -1,19 +1,18 @@
+import math
 class Solution:
-    def minEatingSpeed(self, piles: List[int], h: int) -> int:
-        left = 1
-        right = max(piles)
-        ans = right
-
-        while left <= right:
-            mid = (left + right) // 2
-            hours = 0
-
-            for pile in piles:
-                hours += (pile + mid - 1) // mid 
-
-            if hours <= h:
-                ans = mid
-                right = mid - 1
+    def minEatingSpeed(self, piles: list[int], h: int) -> int:
+        l=1
+        r=max(piles)
+        ans=r
+        while l<=r:
+            mid=(l+r)//2
+            hrs=0
+            for p in piles:
+                hrs+=math.ceil(p/mid)
+            if hrs<=h:
+                ans=mid
+                r=mid-1
             else:
-                left = mid + 1   
+                l=mid+1
         return ans
+
